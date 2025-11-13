@@ -1,0 +1,221 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Python & Django CheatSheets – Django Codex{% endblock %}
+
+{% block content %}
+<style>
+body {
+  background: var(--bg-color);
+  color: var(--text-primary);
+}
+
+.cheatsheet-section {
+  background: var(--card-bg);
+  border-radius: 16px;
+  padding: 2rem;
+  margin-bottom: 2rem;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08);
+  transition: transform 0.2s ease;
+}
+.cheatsheet-section:hover {
+  transform: translateY(-3px);
+}
+
+pre {
+  background: #1e1e1e;
+  color: #f8f9fa;
+  padding: 12px;
+  border-radius: 8px;
+  overflow-x: auto;
+}
+code { color: #ff4800ff; }
+ul { padding-left: 1.2rem; }
+.section-title {
+  font-size: 1.4rem;
+  font-weight: bold;
+  color: var(--primary-color);
+  margin-bottom: 1rem;
+  border-left: 4px solid var(--primary-color);
+  padding-left: 10px;
+}
+.head-color {
+    color: var(--text-primary);
+}
+
+@media(max-width:768px){
+  .cheatsheet-section { padding: 1rem; }
+}
+</style>
+
+<div class="container py-4">
+  <h1 class="text-center mb-4 head-color">🐍 Python & Django CheatSheets</h1>
+  <p class="text-center text-secondary mb-5 head-color">
+    The ultimate condensed guide for Pythonists and Django developers — from fundamentals to deployment.
+  </p>
+
+  <!-- PYTHON BASICS -->
+  <div class="cheatsheet-section">
+    <div class="section-title">Python Basics</div>
+    <ul>
+      <li><b>Data Types:</b> int, float, str, bool, list, tuple, dict, set</li>
+      <li><b>Control Flow:</b> if-elif-else, for, while, break, continue, pass</li>
+      <li><b>Functions:</b> <code>def greet(name): return f"Hello {name}"</code></li>
+      <li><b>Comprehensions:</b> <code>[x**2 for x in range(5)]</code>, <code>{k:v for k,v in pairs}</code></li>
+      <li><b>File Handling:</b> <code>with open('f.txt','r') as f: data=f.read()</code></li>
+      <li><b>Exception Handling:</b></li>
+      <pre><code>try:
+  risky()
+except ValueError as e:
+  print(e)
+finally:
+  print("done")</code></pre>
+      <li><b>Built-ins:</b> len(), range(), enumerate(), zip(), map(), filter(), sum()</li>
+    </ul>
+  </div>
+
+  <!-- INTERMEDIATE PYTHON -->
+  <div class="cheatsheet-section">
+    <div class="section-title">Intermediate Python</div>
+    <ul>
+      <li><b>OOP:</b> Classes, inheritance, dunder methods, encapsulation</li>
+      <li><b>Decorators:</b> <code>@property</code>, <code>@classmethod</code>, custom decorators</li>
+      <li><b>Iterators & Generators:</b> <code>yield</code> for lazy iteration</li>
+      <li><b>Modules & Packages:</b> <code>import module</code>, <code>__init__.py</code></li>
+      <li><b>Virtual Environments:</b> <code>python -m venv env</code>, activate, <code>pip freeze > requirements.txt</code></li>
+      <li><b>Regular Expressions:</b> <code>import re; re.findall(r"\d+", text)</code></li>
+      <li><b>Datetime:</b> <code>from datetime import datetime</code>, <code>datetime.now()</code></li>
+      <li><b>Type Hinting:</b> <code>def add(a: int, b: int) -> int:</code></li>
+    </ul>
+  </div>
+
+  <!-- ADVANCED PYTHON -->
+  <div class="cheatsheet-section">
+    <div class="section-title">Advanced Python</div>
+    <ul>
+      <li><b>Asyncio:</b> <code>async def main(): await asyncio.sleep(1)</code></li>
+      <li><b>Context Managers:</b> <code>with open()</code> or custom via <code>__enter__, __exit__</code></li>
+      <li><b>Dataclasses:</b> <code>@dataclass class Point: x:int; y:int</code></li>
+      <li><b>Generators vs Iterators:</b> Generators yield values; iterators use <code>__iter__</code></li>
+      <li><b>Logging:</b> <code>import logging; logging.basicConfig(level=logging.INFO)</code></li>
+      <li><b>Testing:</b> <code>pytest</code>, <code>unittest</code>, assertions</li>
+      <li><b>Serialization:</b> <code>import json; json.dumps(obj)</code>, <code>pickle.dump()</code></li>
+      <li><b>Performance:</b> use <code>timeit</code>, <code>cProfile</code></li>
+    </ul>
+  </div>
+
+  <!-- DJANGO BASICS -->
+  <div class="cheatsheet-section">
+    <div class="section-title">Django Basics</div>
+    <ul>
+      <li><b>Create Project:</b> <code>django-admin startproject mysite</code></li>
+      <li><b>Create App:</b> <code>python manage.py startapp core</code></li>
+      <li><b>Run Server:</b> <code>python manage.py runserver</code></li>
+      <li><b>Migrations:</b> <code>makemigrations</code> → <code>migrate</code></li>
+      <li><b>Admin:</b> <code>createsuperuser</code>, register models in admin.py</li>
+      <li><b>Basic View:</b></li>
+      <pre><code>from django.shortcuts import render
+def home(request):
+  return render(request, 'home.html')</code></pre>
+      <li><b>URL Config:</b> <code>path('', views.home, name='home')</code></li>
+      <li><b>Templates:</b> <code>{% load static %}</code>, <code>{{ var }}</code>, <code>{% for i in list %}{% endfor %}</code></li>
+    </ul>
+  </div>
+
+  <!-- DJANGO MODELS & ORM -->
+  <div class="cheatsheet-section">
+    <div class="section-title">Models & ORM</div>
+    <ul>
+      <li><b>Example Model:</b></li>
+      <pre><code>class Post(models.Model):
+  title = models.CharField(max_length=200)
+  content = models.TextField()
+  created_at = models.DateTimeField(auto_now_add=True)</code></pre>
+      <li><b>Queries:</b>
+        <ul>
+          <li><code>Post.objects.all()</code></li>
+          <li><code>Post.objects.filter(title__icontains='django')</code></li>
+          <li><code>Post.objects.get(id=1)</code></li>
+          <li><code>Post.objects.exclude(author__isnull=True)</code></li>
+        </ul>
+      </li>
+      <li><b>Relationships:</b> ForeignKey, ManyToMany, OneToOne</li>
+      <li><b>Aggregations:</b> <code>from django.db.models import Count; Post.objects.aggregate(Count('id'))</code></li>
+      <li><b>Managers:</b> Custom queryset methods via <code>models.Manager()</code></li>
+    </ul>
+  </div>
+
+  <!-- DJANGO FORMS -->
+  <div class="cheatsheet-section">
+    <div class="section-title">Forms & Validation</div>
+    <ul>
+      <li><b>ModelForm Example:</b></li>
+      <pre><code>class PostForm(forms.ModelForm):
+  class Meta:
+    model = Post
+    fields = ['title', 'content']</code></pre>
+      <li><b>Validation:</b> <code>form.is_valid()</code>, <code>form.errors</code></li>
+      <li><b>CSRF Protection:</b> Always use <code>{% csrf_token %}</code> in templates</li>
+    </ul>
+  </div>
+
+  <!-- DJANGO ADVANCED -->
+  <div class="cheatsheet-section">
+    <div class="section-title">Advanced Django</div>
+    <ul>
+      <li><b>Class-Based Views:</b> <code>ListView, DetailView, CreateView</code></li>
+      <li><b>Middleware:</b> request/response hooks</li>
+      <li><b>Signals:</b> decouple events (e.g. post_save)</li>
+      <li><b>Caching:</b> Redis / Memcached, <code>@cache_page</code></li>
+      <li><b>Pagination:</b> <code>from django.core.paginator import Paginator</code></li>
+      <li><b>Static/Media Files:</b> STATIC_URL, MEDIA_URL, MEDIA_ROOT</li>
+      <li><b>Internationalization:</b> <code>gettext_lazy()</code></li>
+    </ul>
+  </div>
+
+  <!-- DJANGO REST FRAMEWORK -->
+  <div class="cheatsheet-section">
+    <div class="section-title">Django REST Framework</div>
+    <ul>
+      <li><b>Install:</b> <code>pip install djangorestframework</code></li>
+      <li><b>Serializer:</b></li>
+      <pre><code>class PostSerializer(serializers.ModelSerializer):
+  class Meta:
+    model = Post
+    fields = '__all__'</code></pre>
+      <li><b>ViewSet:</b> <code>class PostViewSet(viewsets.ModelViewSet)</code></li>
+      <li><b>Router:</b> <code>router.register('posts', PostViewSet)</code></li>
+      <li><b>Permissions:</b> <code>IsAuthenticated</code>, <code>IsAdminUser</code></li>
+    </ul>
+  </div>
+
+  <!-- SECURITY & DEPLOYMENT -->
+  <div class="cheatsheet-section">
+    <div class="section-title">Security & Deployment</div>
+    <ul>
+      <li><b>DEBUG=False</b> in production</li>
+      <li>Set <code>ALLOWED_HOSTS</code></li>
+      <li>Use <code>django-environ OR django-decouple </code> for secrets </li>
+      <li>Use HTTPS + secure cookies</li>
+      <li>Deployment: Gunicorn + Nginx or Daphne (for ASGI)</li>
+      <li>Collect Static: <code>python manage.py collectstatic</code></li>
+      <li>Run: <code>gunicorn myproject.wsgi</code></li>
+      <li>Check: <code>python manage.py check --deploy</code></li>
+    </ul>
+  </div>
+
+  <!-- DJANGO MANAGEMENT & UTILITIES -->
+  <div class="cheatsheet-section">
+    <div class="section-title">Utilities & Management Commands</div>
+    <ul>
+      <li><b>Create Command:</b> <code>python manage.py mycommand</code></li>
+      <li><b>Custom Command:</b></li>
+      <pre><code>class Command(BaseCommand):
+  def handle(self, *args, **kwargs):
+    self.stdout.write("Hello")</code></pre>
+      <li><b>Shell Plus:</b> <code>python manage.py shell_plus</code></li>
+      <li><b>Dumpdata/Loaddata:</b> export/import fixtures</li>
+    </ul>
+  </div>
+</div>
+{% endblock %}
